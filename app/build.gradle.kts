@@ -66,7 +66,11 @@ android {
 }
 
 // Ensure Baseline Profile is fresh for release builds.
-baselineProfile.automaticGenerationDuringBuild = true
+baselineProfile {
+    variants.getByName("release") {
+        automaticGenerationDuringBuild = true
+    }
+}
 
 dependencies {
     implementation(projects.feature.interests.api)
